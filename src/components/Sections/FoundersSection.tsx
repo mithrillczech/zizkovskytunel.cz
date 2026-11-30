@@ -7,10 +7,9 @@ const FOUNDER_PHOTOS: Record<string, string> = {
   "Martin Wichterle": "/img/Founders/martin-wichterle.jpg",
   "Jiří Řezák":       "/img/Founders/jiri-rezak.jpg",
   "David Koller":     "/img/Founders/david-koller.jpg",
-  "Jiří Fajt":        "/img/Founders/jiri-fajt.jpg",
 };
 
-const FOUNDERS = ["Martin Wichterle", "Jiří Řezák", "David Koller", "Jiří Fajt"];
+const FOUNDERS = ["Martin Wichterle", "Jiří Řezák", "David Koller"];
 
 function FounderPhoto({ src, name }: { src: string; name: string }) {
   const [failed, setFailed] = useState(false);
@@ -37,7 +36,7 @@ export function FoundersSection() {
         {t("subtitle")}
       </p>
 
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 lg:gap-5">
         {FOUNDERS.map((name, i) => (
           <div key={name} className="group flex flex-col gap-2 cursor-default">
             {/* Photo — square, compact */}
