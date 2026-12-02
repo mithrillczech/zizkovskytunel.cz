@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { SectionId } from "@/types";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -40,6 +41,7 @@ function HamburgerIcon({ isOpen }: { isOpen: boolean }) {
 export function MobileNav({ activeSection, onSectionChange }: MobileNavProps) {
   const [isOpen, setIsOpen] = useState(false);
   const t = useTranslations("nav");
+  const pathname = usePathname();
   const ta = useTranslations("accessibility");
   const th = useTranslations("header");
 
@@ -91,15 +93,20 @@ export function MobileNav({ activeSection, onSectionChange }: MobileNavProps) {
                   const isActive = activeSection === item.id;
                   return (
                     <li key={item.id}>
-                      <button
-                        onClick={() => handleItemClick(item.id)}
+                      <a
+                        href={`${pathname}?section=${item.id}#section-${item.id}`}
+                        onClick={(event) => {
+                          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                          event.preventDefault();
+                          handleItemClick(item.id);
+                        }}
                         className={`
-                          font-display text-4xl font-light tracking-wide transition-colors duration-150
+                          font-display inline-block text-4xl font-light tracking-wide transition-colors duration-150
                           ${isActive ? "text-accent" : "text-text-primary hover:text-accent"}
                         `}
                       >
                         {t(item.labelKey)}
-                      </button>
+                      </a>
                     </li>
                   );
                 })}

@@ -20,7 +20,7 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://zizkovtunnel.cz";
+const SITE_URL = "https://zizkovskytunel.cz";
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));

@@ -6,6 +6,6 @@ interface PageProps {
 }
 
 export default async function HomePage({ params: _ }: PageProps) {
-  const galleryImages = getGalleryImages();
+  const galleryImages = await getGalleryImages();
   return <HomePageShell galleryImages={galleryImages} />;
 }

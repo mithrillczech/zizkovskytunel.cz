@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import type { SectionId } from "@/types";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -18,6 +19,7 @@ interface NavigationProps {
 
 export function Navigation({ activeSection, onSectionChange }: NavigationProps) {
   const t = useTranslations("nav");
+  const pathname = usePathname();
 
   return (
     <nav
@@ -30,10 +32,15 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
           const isActive = activeSection === item.id;
           return (
             <li key={item.id}>
-              <button
-                onClick={() => onSectionChange(item.id)}
+              <a
+                href={`${pathname}?section=${item.id}`}
+                onClick={(event) => {
+                  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                  event.preventDefault();
+                  onSectionChange(item.id);
+                }}
                 className={`
-                  font-sans text-xs tracking-widest uppercase transition-colors duration-150 pb-0.5
+                  inline-block font-sans text-xs tracking-widest uppercase transition-colors duration-150 pb-0.5
                   ${isActive
                     ? "text-accent border-b border-accent"
                     : "text-text-muted hover:text-text-primary"
@@ -41,7 +48,7 @@ export function Navigation({ activeSection, onSectionChange }: NavigationProps) 
                 `}
               >
                 {t(item.labelKey)}
-              </button>
+              </a>
             </li>
           );
         })}
